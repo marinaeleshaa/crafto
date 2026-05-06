@@ -8,49 +8,79 @@ interface Props {
   content?: "text" | "icon";
 }
 
-const SunIcon = () => (
+const widthMap = {
+  text: "20",
+  icon: "30",
+};
+
+const SunIcon = ({ content = "text" }: { content?: Props["content"] }) => (
   <Icon
     className="inline"
     icon="line-md:sun-rising-twotone"
-    width="30"
-    height="30"
+    width={widthMap[content]}
+    height={widthMap[content]}
   />
 );
 
-const MoonIcon = () => (
-  <Icon className="inline" icon="line-md:moon-filled" width="30" height="30" />
+const MoonIcon = ({ content = "text" }: { content?: Props["content"] }) => (
+  <Icon
+    className="inline"
+    icon="line-md:moon-filled"
+    width={widthMap[content]}
+    height={widthMap[content]}
+  />
 );
 
-const getInitialDark = (): boolean => {
-  const saved = localStorage.getItem("theme");
-  if (saved) return saved === "dark";
-  return window.matchMedia("(prefers-color-scheme: dark)").matches;
-};
+// ─── Component ─────────────────────────
 
-const ThemeToggle = ({ content = "text" }: Props) => {
-  const [dark, setDark] = useState(getInitialDark);
+const ThemeToggle = ({ content = "icon" }: Props) => {
+  // ? null cause we don't know yet and to prevent hydrate
+  const [dark, setDark] = useState<boolean | null>(null);
+
+  // to define initial state
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+
+    const isDark =
+      saved === "dark" ||
+      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+    setDark(isDark);
+  }, []);
 
   useEffect(() => {
+    if (dark === null) return;
+
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("theme", dark ? "dark" : "light");
   }, [dark]);
 
-  const toggle = () => setDark((prev) => !prev);
+  const toggle = () => setDark((prev) => (prev === null ? false : !prev));
 
-  const icon = dark ? <MoonIcon /> : <SunIcon />;
+  if (dark === null) return null;
+
+  const icon = dark ? (
+    <SunIcon content={content} />
+  ) : (
+    <MoonIcon content={content} />
+  );
+
   const label: ReactNode =
     content === "icon" ? (
       icon
     ) : (
       <span className="flex items-center gap-1">
         {icon}
-        {dark ? "Dark" : "Light"}
+        {dark ? "Light" : "Dark"}
       </span>
     );
+
+  const type = content === "icon" ? "icon" : "primary";
+
   return (
     <Button
       onClick={toggle}
-      variant="icon"
+      variant={type}
       aria-label={`Switch to ${dark ? "light" : "dark"} mode`}
     >
       {label}
