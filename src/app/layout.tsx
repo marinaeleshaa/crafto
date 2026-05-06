@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono ,Lexend } from "next/font/google";
+import { Geist, Geist_Mono, Lexend, Winky_Rough } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,7 +13,12 @@ const geistMono = Geist_Mono({
 });
 
 const lexend = Lexend({
-  variable: "--font-lexend",
+  variable: "--font-main",
+  subsets: ["latin"],
+});
+
+const winkyRough = Winky_Rough({
+  variable: "--font-title",
   subsets: ["latin"],
 });
 
@@ -33,9 +38,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={` bg-background text-foreground ${lexend.variable} h-full antialiased`}
     >
-      
-      <body className="min-h-full flex flex-col">
-        {children}</body>
+      <body className=" w-custom flex flex-col font-main">{children}</body>
     </html>
   );
 }

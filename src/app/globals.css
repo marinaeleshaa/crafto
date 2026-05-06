@@ -1,4 +1,12 @@
 @import "tailwindcss";
-@import '../styles/theme.css';
+@import "../styles/theme.css";
 
+.w-custom {
+  width: 85%;
+  margin: 0 auto;
+}
 
+.myTransition {
+  transition-duration: 300ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
