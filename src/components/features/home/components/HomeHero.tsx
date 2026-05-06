@@ -19,8 +19,8 @@ const HomeHero = () => {
         <div className="relative font-title tracking-wider">
           <h1 className="text-5xl md:text-6xl xl:text-7xl font-extrabold capitalize leading-tight text-balance">
             your design made
-            <span className="relative inline-block">
-              <span className="relative z-10">real</span>
+            <span className="relative ml-4 inline-block">
+              <span className="relative  z-10">real</span>
               <span className="absolute bottom-2 left-0 w-full h-3 bg-pop/40 -rotate-3"></span>
             </span>
           </h1>
