@@ -1,8 +1,8 @@
 "use client";
-
-import { ReactNode, useEffect, useState } from "react";
-import Button from "./ui/Button";
+import { ReactNode } from "react";
+import Button from "../../ui/Button";
 import { Icon } from "@iconify/react";
+import useTheme from "./useTheme";
 
 interface Props {
   content?: "text" | "icon";
@@ -34,28 +34,7 @@ const MoonIcon = ({ content = "text" }: { content?: Props["content"] }) => (
 // ─── Component ─────────────────────────
 
 const ThemeToggle = ({ content = "icon" }: Props) => {
-  // ? null cause we don't know yet and to prevent hydrate
-  const [dark, setDark] = useState<boolean | null>(null);
-
-  // to define initial state
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-
-    const isDark =
-      saved === "dark" ||
-      (!saved && window.matchMedia("(prefers-color-scheme: dark)").matches);
-
-    setDark(isDark);
-  }, []);
-
-  useEffect(() => {
-    if (dark === null) return;
-
-    document.documentElement.classList.toggle("dark", dark);
-    localStorage.setItem("theme", dark ? "dark" : "light");
-  }, [dark]);
-
-  const toggle = () => setDark((prev) => (prev === null ? false : !prev));
+  const { dark, toggle } = useTheme();
 
   if (dark === null) return null;
 
